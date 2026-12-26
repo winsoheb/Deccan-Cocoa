@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF8F5"/>
+      <stop offset="100%" stop-color="#EFE2D5"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3DF93"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821E"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#3B2012" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="85" y="95" width="430" height="260" rx="22" fill="#3B2012" stroke="url(#gold)" stroke-width="3"/>
+    <rect x="105" y="115" width="390" height="220" rx="14" fill="#2A150B"/>
+    <!-- 6 Cavities (3x2) -->
+    <g fill="#4B2B18" stroke="#D4AF37" stroke-opacity="0.45">
+      <rect x="122" y="132" width="106" height="86" rx="10"/>
+      <rect x="247" y="132" width="106" height="86" rx="10"/>
+      <rect x="372" y="132" width="106" height="86" rx="10"/>
+      <rect x="122" y="232" width="106" height="86" rx="10"/>
+      <rect x="247" y="232" width="106" height="86" rx="10"/>
+      <rect x="372" y="232" width="106" height="86" rx="10"/>
+    </g>
+    <!-- 6 Chocolates -->
+    <circle cx="175" cy="175" r="28" fill="#5A3520" stroke="#D4AF37" stroke-width="1.5"/>
+    <ellipse cx="175" cy="175" rx="12" ry="7" fill="#C68B59"/>
+    <rect x="272" y="147" width="56" height="56" rx="10" fill="#6F4229" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="300" cy="175" r="10" fill="url(#gold)"/>
+    <circle cx="425" cy="175" r="28" fill="#3B2012" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="425" cy="175" r="8" fill="#8FB363"/>
+    <rect x="147" y="247" width="56" height="56" rx="10" fill="#3B2012" stroke="#D4AF37" stroke-width="1.5"/>
+    <path d="M166 266 L186 262 L180 284 Z" fill="url(#gold)"/>
+    <circle cx="300" cy="275" r="28" fill="#5A3520" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="292" cy="270" r="5" fill="#D47474"/>
+    <circle cx="308" cy="280" r="5" fill="#D47474"/>
+    <rect x="397" y="247" width="56" height="56" rx="10" fill="#6F4229" stroke="#D4AF37" stroke-width="1.5"/>
+    <ellipse cx="425" cy="275" rx="12" ry="7" transform="rotate(25 425 275)" fill="#C68B59"/>
+  </g>
+</svg>
