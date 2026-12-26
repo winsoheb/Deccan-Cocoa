@@ -1,18 +1,21 @@
-import { ArrowRight, Sparkles, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Sparkles, MapPin, ShieldCheck, Compass } from 'lucide-react';
+import ChocolateFountainBg from './ChocolateFountainBg';
 
-export default function Hero() {
+export default function Hero({ onStartTour }) {
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-gradient-to-b from-[#FCF8F5] via-[#FCF8F5] to-[#F5EDE6] py-14 sm:py-20 lg:py-24"
     >
+      <ChocolateFountainBg variant="hero" />
+
       {/* Subtle decorative gold glow */}
       <div
         className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#D4AF37]/10 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Copy */}
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5A3520] shadow-xs">
@@ -55,6 +58,14 @@ export default function Hero() {
               <Sparkles className="h-4 w-4 text-[#D4AF37]" />
               Build Your Custom Bar
             </a>
+            <button
+              type="button"
+              onClick={onStartTour}
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold text-[#5A3520] underline decoration-[#D4AF37]/70 underline-offset-4 transition hover:text-[#3B2012] cursor-pointer"
+            >
+              <Compass className="h-4 w-4 text-[#D4AF37]" />
+              Guided Tour
+            </button>
           </div>
 
           <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#3B2012]/10 pt-6">

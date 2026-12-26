@@ -86,10 +86,59 @@
   animation: goldPulseRing 1.3s ease-out 0.15s infinite;
 }
 
+@keyframes chocFlow {
+  0% {
+    stroke-dashoffset: 120;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chocWave {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(4px) scaleY(1.03);
+  }
+}
+
+@keyframes guideFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-choc-flow {
+  stroke-dasharray: 28 14;
+  animation: chocFlow 2.6s linear infinite;
+}
+
+.animate-choc-flow-slow {
+  stroke-dasharray: 40 18;
+  animation: chocFlow 3.8s linear infinite;
+}
+
+.animate-choc-wave {
+  animation: chocWave 3.2s ease-in-out infinite;
+}
+
+.animate-guide-float {
+  animation: guideFloat 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-logo-reveal,
   .animate-fade-up-slow,
-  .animate-gold-ring {
+  .animate-gold-ring,
+  .animate-choc-flow,
+  .animate-choc-flow-slow,
+  .animate-choc-wave,
+  .animate-guide-float {
     animation: none !important;
   }
 }
