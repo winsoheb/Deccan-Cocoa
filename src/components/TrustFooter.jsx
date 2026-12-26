@@ -61,11 +61,11 @@ export default function TrustFooter() {
                 <Sparkles className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
-                Fresh Home Preparation
+                100% Handmade in Small Batches
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
-                Small-batch, made-to-order preparation in Pune ensuring peak aroma and
-                snap.
+                Hand-tempered, hand-poured, and hand-packed to order in Pune — never
+                mass-produced, ensuring peak aroma and snap.
               </p>
             </div>
 

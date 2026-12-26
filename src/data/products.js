@@ -16,7 +16,7 @@ export const PRODUCTS = [
     price: 150,
     priceRange: '₹120 – ₹180',
     description:
-      'Handcrafted 4-cavity gift box featuring roasted almond, fruit crunch, and classic silk-smooth pralines tied with a champagne ribbon.',
+      '100% handmade 4-cavity gift box featuring hand-poured roasted almond, fruit crunch, and silk-smooth pralines tied with a champagne ribbon.',
     image: '/images/mini-festive-box.svg',
     badge: 'Bestseller',
   },
@@ -29,7 +29,7 @@ export const PRODUCTS = [
     price: 240,
     priceRange: '₹200 – ₹280',
     description:
-      'Our signature 6-cavity keepsake box curated for family celebrations, housewarmings, and thoughtful Pune gifting.',
+      'Our signature 6-cavity keepsake box, hand-tempered in small batches for family celebrations, housewarmings, and thoughtful Pune gifting.',
     image: '/images/classic-gift-box.jpg',
     badge: 'Popular',
   },
@@ -42,7 +42,7 @@ export const PRODUCTS = [
     price: 475,
     priceRange: '₹350 – ₹600',
     description:
-      'An opulent 8 to 12 cavity assortment finished with edible gold accents, rich dry fruits, and slow-tempered artisanal chocolates.',
+      'An opulent 8 to 12 cavity assortment finished by hand with edible gold accents, roasted dry fruits, and slow-tempered artisanal chocolates.',
     image: '/images/premium-assorted-box.svg',
     badge: 'Luxury Pick',
   },

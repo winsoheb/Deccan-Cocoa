@@ -15,17 +15,26 @@ export default function ProductCatalog({ onAddToCart }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Curated Collections
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#5A3520]">
+            <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+            Small-Batch · 100% Handmade
           </span>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-[#3B2012] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-bold text-[#3B2012] sm:text-4xl lg:text-5xl">
             Handcrafted Gift Boxes &amp; Hampers
           </h2>
           <p className="mt-3 text-base text-[#5A3520]">
-            Every box is freshly packed to order in Pune with satin ribbons, gold-accented
-            sleeves, and rich Morde compound chocolate.
+            Zero factory lines — every box and bar is hand-tempered, hand-poured into
+            artisanal molds, and hand-packed to order in Pune.
           </p>
+
+          {/* 3-Pillar Handmade Craft Strip */}
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#3B2012]/10 bg-white px-5 py-2.5 text-xs font-medium text-[#3B2012] shadow-xs">
+            <span>1. Hand-Tempered Morde Cocoa</span>
+            <span className="text-[#D4AF37]">•</span>
+            <span>2. Hand-Placed Roasted Nuts</span>
+            <span className="text-[#D4AF37]">•</span>
+            <span>3. Hand-Tied Satin Ribbons</span>
+          </div>
         </div>
 
         {/* Category Filter Pills */}

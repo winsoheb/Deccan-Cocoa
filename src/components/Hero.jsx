@@ -15,9 +15,9 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Copy */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5A3520] shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5A3520] shadow-xs">
             <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
-            Handcrafted in Pune, Maharashtra
+            100% Handmade in Pune, Maharashtra
           </div>
 
           <h1 className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-[#3B2012] sm:text-5xl lg:text-6xl">
@@ -32,9 +32,12 @@ export default function Hero() {
           </p>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5A3520]/90">
-            Bespoke home-crafted artisanal chocolates, festive gift boxes, kids&apos; return
-            favors, and luxury corporate hampers. Made fresh in small batches with Morde compound
-            chocolate and hand-picked Indian dry fruits.
+            Every single bar, praline, and gift hamper at Deccan Cocoa is{' '}
+            <strong className="font-semibold text-[#3B2012]">
+              100% handmade in small home batches
+            </strong>{' '}
+            — hand-tempered with Morde compound chocolate, poured into artisanal molds,
+            garnished with hand-toasted nuts, and tied with satin ribbons.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -57,17 +60,17 @@ export default function Hero() {
           <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#3B2012]/10 pt-6">
             <div>
               <p className="font-serif text-2xl font-bold text-[#3B2012]">100%</p>
-              <p className="text-xs font-medium text-[#5A3520]">Vegetarian &amp; Fresh</p>
+              <p className="text-xs font-medium text-[#5A3520]">Handmade &amp; Eggless</p>
             </div>
             <div>
-              <p className="font-serif text-2xl font-bold text-[#3B2012]">10–25</p>
-              <p className="text-xs font-medium text-[#5A3520]">Flexible Bulk MOQ</p>
+              <p className="font-serif text-2xl font-bold text-[#3B2012]">5 Molds</p>
+              <p className="text-xs font-medium text-[#5A3520]">Custom Shapes &amp; Bars</p>
             </div>
             <div className="flex items-start gap-2">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]" />
               <div>
                 <p className="text-sm font-bold text-[#3B2012]">Pune Delivery</p>
-                <p className="text-xs text-[#5A3520]">Same &amp; Next-Day Slots</p>
+                <p className="text-xs text-[#5A3520]">Fresh Made-to-Order</p>
               </div>
             </div>
           </div>
