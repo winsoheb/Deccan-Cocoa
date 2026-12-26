@@ -1,0 +1,9 @@
+services:
+  deccan-cocoa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deccan-cocoa-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

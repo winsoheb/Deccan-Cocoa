@@ -28,6 +28,23 @@ npm run build
 
 This generates the static production bundle in `dist/`.
 
+## Running with Docker
+
+Build and start the production Nginx container on port `8080`:
+
+```bash
+docker compose up --build -d
+```
+
+Then open [http://localhost:8080](http://localhost:8080) (or [http://localhost:8080/admin](http://localhost:8080/admin) for the Owner Admin Console, demo PIN `2026`).
+
+Or using plain Docker:
+
+```bash
+docker build -t deccan-cocoa .
+docker run -d -p 8080:80 --name deccan-cocoa-web deccan-cocoa
+```
+
 ## Deploying to Netlify
 
 1. Push this repository to **GitHub**.

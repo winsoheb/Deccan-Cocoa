@@ -19,12 +19,31 @@ import {
 import ReviewsPage, { INITIAL_REVIEWS } from './components/ReviewsPage';
 import PrivateRouteGate from './components/PrivateRouteGate';
 import MyOrdersPage from './components/MyOrdersPage';
+import AdminPanel from './components/AdminPanel';
+import { PRODUCTS as DEFAULT_PRODUCTS } from './data/products';
+import {
+  MOLD_OPTIONS as DEFAULT_MOLDS,
+  BASE_OPTIONS as DEFAULT_BASES,
+  TOPPING_OPTIONS as DEFAULT_TOPPINGS,
+  PACKAGING_OPTIONS as DEFAULT_PACKAGING,
+  MESSAGE_PRESETS as DEFAULT_MESSAGE_PRESETS,
+} from './data/builderOptions';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
 const ORDERS_STORAGE_KEY = 'deccan_cocoa_orders_v1';
 const USER_STORAGE_KEY = 'deccan_cocoa_user_v1';
 const REVIEWS_STORAGE_KEY = 'deccan_cocoa_reviews_v1';
+const BUILDER_STORAGE_KEY = 'deccan_cocoa_builder_config_v1';
+const PRODUCTS_STORAGE_KEY = 'deccan_cocoa_products_v1';
+
+const DEFAULT_BUILDER_CONFIG = {
+  molds: DEFAULT_MOLDS,
+  bases: DEFAULT_BASES,
+  toppings: DEFAULT_TOPPINGS,
+  packaging: DEFAULT_PACKAGING,
+  messagePresets: DEFAULT_MESSAGE_PRESETS,
+};
 
 export default function App() {
   const [cartItems, setCartItems] = useState(() => {
@@ -67,6 +86,22 @@ export default function App() {
       return saved ? JSON.parse(saved) : INITIAL_REVIEWS;
     } catch {
       return INITIAL_REVIEWS;
+    }
+  });
+  const [builderConfig, setBuilderConfig] = useState(() => {
+    try {
+      const saved = localStorage.getItem(BUILDER_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : DEFAULT_BUILDER_CONFIG;
+    } catch {
+      return DEFAULT_BUILDER_CONFIG;
+    }
+  });
+  const [products, setProducts] = useState(() => {
+    try {
+      const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : DEFAULT_PRODUCTS;
+    } catch {
+      return DEFAULT_PRODUCTS;
     }
   });
 
@@ -137,6 +172,22 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [reviews]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(BUILDER_STORAGE_KEY, JSON.stringify(builderConfig));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [builderConfig]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [products]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -230,7 +281,8 @@ export default function App() {
     currentPath === '/shipping-and-refund-policy' ||
     currentPath === '/reviews' ||
     currentPath === '/track-order' ||
-    currentPath === '/my-orders';
+    currentPath === '/my-orders' ||
+    currentPath === '/admin';
 
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
@@ -305,11 +357,27 @@ export default function App() {
               }}
             />
           </PrivateRouteGate>
+        ) : currentPath === '/admin' ? (
+          <AdminPanel
+            orders={orders}
+            onUpdateOrderStage={handleAdvanceOrderStage}
+            builderConfig={builderConfig}
+            onUpdateBuilderConfig={setBuilderConfig}
+            onResetBuilderConfig={() => setBuilderConfig(DEFAULT_BUILDER_CONFIG)}
+            products={products}
+            onUpdateProducts={setProducts}
+            onResetProducts={() => setProducts(DEFAULT_PRODUCTS)}
+            onNavigateHome={() => navigateTo('/')}
+            onShowToast={showToast}
+          />
         ) : (
           <>
             <Hero />
-            <ProductCatalog onAddToCart={handleAddToCart} />
-            <CustomBarBuilder onAddToCart={handleAddToCart} />
+            <ProductCatalog products={products} onAddToCart={handleAddToCart} />
+            <CustomBarBuilder
+              builderConfig={builderConfig}
+              onAddToCart={handleAddToCart}
+            />
             <BulkInquiry onShowToast={showToast} />
           </>
         )}

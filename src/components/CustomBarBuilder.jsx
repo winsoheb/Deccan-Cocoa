@@ -408,40 +408,48 @@ function LiveChocolatePreview({
   );
 }
 
-export default function CustomBarBuilder({ onAddToCart }) {
-  const [selectedMoldId, setSelectedMoldId] = useState(MOLD_OPTIONS[0].id);
-  const [selectedBaseId, setSelectedBaseId] = useState(BASE_OPTIONS[0].id);
+export default function CustomBarBuilder({ builderConfig, onAddToCart }) {
+  const moldOptions = builderConfig?.molds || MOLD_OPTIONS;
+  const baseOptions = builderConfig?.bases || BASE_OPTIONS;
+  const toppingOptions = builderConfig?.toppings || TOPPING_OPTIONS;
+  const packagingOptions = builderConfig?.packaging || PACKAGING_OPTIONS;
+  const messagePresets = builderConfig?.messagePresets || MESSAGE_PRESETS;
+
+  const [selectedMoldId, setSelectedMoldId] = useState(moldOptions[0]?.id || '');
+  const [selectedBaseId, setSelectedBaseId] = useState(baseOptions[0]?.id || '');
   const [selectedToppings, setSelectedToppings] = useState([
     'roasted-almonds',
     'rose-pistachio',
   ]);
   const [selectedPackagingId, setSelectedPackagingId] = useState(
-    PACKAGING_OPTIONS[0].id
+    packagingOptions[0]?.id || ''
   );
   const [personalNote, setPersonalNote] = useState('');
-  const [noteOccasion, setNoteOccasion] = useState(MESSAGE_PRESETS[0].occasion);
+  const [noteOccasion, setNoteOccasion] = useState(
+    messagePresets[0]?.occasion || 'Couples'
+  );
   const [previewMode, setPreviewMode] = useState('craft');
 
   const selectedMold = useMemo(
-    () => MOLD_OPTIONS.find((m) => m.id === selectedMoldId) || MOLD_OPTIONS[0],
-    [selectedMoldId]
+    () => moldOptions.find((m) => m.id === selectedMoldId) || moldOptions[0],
+    [moldOptions, selectedMoldId]
   );
 
   const selectedBase = useMemo(
-    () => BASE_OPTIONS.find((b) => b.id === selectedBaseId) || BASE_OPTIONS[0],
-    [selectedBaseId]
+    () => baseOptions.find((b) => b.id === selectedBaseId) || baseOptions[0],
+    [baseOptions, selectedBaseId]
   );
 
   const selectedPackaging = useMemo(
     () =>
-      PACKAGING_OPTIONS.find((p) => p.id === selectedPackagingId) ||
-      PACKAGING_OPTIONS[0],
-    [selectedPackagingId]
+      packagingOptions.find((p) => p.id === selectedPackagingId) ||
+      packagingOptions[0],
+    [packagingOptions, selectedPackagingId]
   );
 
   const activeToppings = useMemo(
-    () => TOPPING_OPTIONS.filter((t) => selectedToppings.includes(t.id)),
-    [selectedToppings]
+    () => toppingOptions.filter((t) => selectedToppings.includes(t.id)),
+    [toppingOptions, selectedToppings]
   );
 
   const totalPrice = useMemo(() => {
@@ -514,7 +522,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 </span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {MOLD_OPTIONS.map((mold) => {
+                {moldOptions.map((mold) => {
                   const active = mold.id === selectedMoldId;
                   return (
                     <button
@@ -563,7 +571,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 </span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {BASE_OPTIONS.map((base) => {
+                {baseOptions.map((base) => {
                   const active = base.id === selectedBaseId;
                   return (
                     <button
@@ -611,7 +619,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 </span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-                {TOPPING_OPTIONS.map((topping) => {
+                {toppingOptions.map((topping) => {
                   const selected = selectedToppings.includes(topping.id);
                   return (
                     <button
@@ -667,7 +675,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 </span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {PACKAGING_OPTIONS.map((pack) => {
+                {packagingOptions.map((pack) => {
                   const active = pack.id === selectedPackagingId;
                   return (
                     <button
@@ -716,7 +724,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
 
               {/* Occasion Tabs */}
               <div className="mt-4 flex flex-wrap gap-2">
-                {MESSAGE_PRESETS.map((group) => {
+                {messagePresets.map((group) => {
                   const active = group.occasion === noteOccasion;
                   return (
                     <button
@@ -738,7 +746,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
               {/* Quick-fill Message Chips */}
               <div className="mt-3 flex flex-wrap gap-2">
                 {(
-                  MESSAGE_PRESETS.find((g) => g.occasion === noteOccasion)?.messages ||
+                  messagePresets.find((g) => g.occasion === noteOccasion)?.messages ||
                   []
                 ).map((msg) => (
                   <button

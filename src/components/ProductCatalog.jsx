@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Plus, Package, Sparkles } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from '../data/products';
+import { CATEGORIES, PRODUCTS as DEFAULT_PRODUCTS } from '../data/products';
 
-export default function ProductCatalog({ onAddToCart }) {
+export default function ProductCatalog({ products = DEFAULT_PRODUCTS, onAddToCart }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const filteredProducts =
     selectedCategory === 'All'
-      ? PRODUCTS
-      : PRODUCTS.filter((product) => product.category === selectedCategory);
+      ? products
+      : products.filter((product) => product.category === selectedCategory);
 
   return (
     <section id="catalog" className="bg-[#FCF8F5] py-16 sm:py-20">
