@@ -22,76 +22,76 @@ export default function TrustFooter({ onNavigate, showTrust = true, user }) {
           id="trust"
           className="border-t border-[#3B2012]/10 bg-[#3B2012] py-14 text-[#FCF8F5]"
         >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
-              Purity &amp; Compliance
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold">
-              Crafted with Care, Verified for Trust
-            </h2>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
+                Purity &amp; Compliance
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold">
+                Crafted with Care, Verified for Trust
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {/* 100% Vegetarian Green Dot */}
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-emerald-500 bg-white">
+                  <span className="h-4 w-4 rounded-full bg-emerald-600" />
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
+                  100% Vegetarian
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
+                  Strictly eggless, vegetarian artisanal chocolates prepared in a dedicated
+                  home kitchen.
+                </p>
+              </div>
+
+              {/* Morde Compound */}
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
+                  <Award className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
+                  Made with Morde
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
+                  Crafted using trusted Morde Dark, Milk, and No Added Sugar compound
+                  chocolates.
+                </p>
+              </div>
+
+              {/* Fresh Home-Based Preparation */}
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
+                  100% Handmade in Small Batches
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
+                  Hand-tempered, hand-poured, and hand-packed to order in Pune — never
+                  mass-produced, ensuring peak aroma and snap.
+                </p>
+              </div>
+
+              {/* FSSAI Registration Placeholder */}
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
+                  <FileCheck2 className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
+                  FSSAI Registered
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
+                  FSSAI Reg. No:{' '}
+                  <span className="font-semibold text-white">[Your FSSAI Number]</span>{' '}
+                  (Pune, Maharashtra).
+                </p>
+              </div>
+            </div>
           </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {/* 100% Vegetarian Green Dot */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-emerald-500 bg-white">
-                <span className="h-4 w-4 rounded-full bg-emerald-600" />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
-                100% Vegetarian
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
-                Strictly eggless, vegetarian artisanal chocolates prepared in a dedicated
-                home kitchen.
-              </p>
-            </div>
-
-            {/* Morde Compound */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
-                <Award className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
-                Made with Morde
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
-                Crafted using trusted Morde Dark, Milk, and No Added Sugar compound
-                chocolates.
-              </p>
-            </div>
-
-            {/* Fresh Home-Based Preparation */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
-                100% Handmade in Small Batches
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
-                Hand-tempered, hand-poured, and hand-packed to order in Pune — never
-                mass-produced, ensuring peak aroma and snap.
-              </p>
-            </div>
-
-            {/* FSSAI Registration Placeholder */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37]/15 text-[#D4AF37]">
-                <FileCheck2 className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-bold text-[#D4AF37]">
-                FSSAI Registered
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
-                FSSAI Reg. No:{' '}
-                <span className="font-semibold text-white">[Your FSSAI Number]</span>{' '}
-                (Pune, Maharashtra).
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
       )}
 
       {/* Footer */}
@@ -165,6 +165,28 @@ export default function TrustFooter({ onNavigate, showTrust = true, user }) {
                   Customer Reviews
                 </a>
               </li>
+              {user && (
+                <>
+                  <li>
+                    <a
+                      href="/track-order"
+                      onClick={(e) => handlePolicyClick(e, '/track-order')}
+                      className="transition hover:text-[#D4AF37]"
+                    >
+                      Track Order
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/my-orders"
+                      onClick={(e) => handlePolicyClick(e, '/my-orders')}
+                      className="transition hover:text-[#D4AF37]"
+                    >
+                      My Orders &amp; Account
+                    </a>
+                  </li>
+                </>
+              )}
               {user && (
                 <>
                   <li>

@@ -86,45 +86,79 @@
   animation: goldPulseRing 1.3s ease-out 0.15s infinite;
 }
 
-@keyframes chocFlow {
-  0% {
-    stroke-dashoffset: 120;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes chocWave {
+@keyframes orbDriftA {
   0%, 100% {
-    transform: translateY(0px) scaleY(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translateY(4px) scaleY(1.03);
+    transform: translate3d(38px, -26px, 0) scale(1.08);
   }
 }
 
-.animate-choc-flow {
-  stroke-dasharray: 28 14;
-  animation: chocFlow 2.6s linear infinite;
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-32px, 24px, 0) scale(0.95);
+  }
 }
 
-.animate-choc-flow-slow {
-  stroke-dasharray: 40 18;
-  animation: chocFlow 3.8s linear infinite;
+@keyframes silkWave {
+  0%, 100% {
+    transform: translateX(0%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-3%) translateY(6px);
+  }
 }
 
-.animate-choc-wave {
-  animation: chocWave 3.2s ease-in-out infinite;
+@keyframes shimmerRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.1);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 11s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 14s ease-in-out infinite;
+}
+
+.animate-silk-wave {
+  animation: silkWave 9s ease-in-out infinite;
+}
+
+.animate-silk-wave-slow {
+  animation: silkWave 13s ease-in-out infinite reverse;
+}
+
+.animate-shimmer-rise {
+  animation: shimmerRise 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-logo-reveal,
   .animate-fade-up-slow,
   .animate-gold-ring,
-  .animate-choc-flow,
-  .animate-choc-flow-slow,
-  .animate-choc-wave {
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-silk-wave,
+  .animate-silk-wave-slow,
+  .animate-shimmer-rise {
     animation: none !important;
   }
 }
