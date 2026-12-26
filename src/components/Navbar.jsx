@@ -1,7 +1,13 @@
 import { useState } from 'react';
-import { ShoppingBag, Menu, X, Sparkles } from 'lucide-react';
+import { ShoppingBag, Menu, X, Sparkles, User, LogOut } from 'lucide-react';
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar({
+  cartCount,
+  onOpenCart,
+  user,
+  onOpenAuth,
+  onLogout,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
@@ -46,7 +52,34 @@ export default function Navbar({ cartCount, onOpenCart }) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          {user ? (
+            <div className="hidden items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white py-1.5 pr-3 pl-2 text-xs font-semibold text-[#3B2012] shadow-xs sm:inline-flex">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3B2012] text-[11px] font-bold text-[#D4AF37]">
+                {user.name.charAt(0).toUpperCase()}
+              </span>
+              <span className="max-w-24 truncate">{user.name}</span>
+              <button
+                type="button"
+                onClick={onLogout}
+                title="Sign out"
+                aria-label="Sign out"
+                className="ml-1 text-[#5A3520]/70 hover:text-red-600 cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="hidden items-center gap-1.5 rounded-full border border-[#3B2012]/15 bg-white px-4 py-2 text-sm font-semibold text-[#3B2012] shadow-xs transition-all hover:border-[#D4AF37] hover:shadow-md sm:inline-flex cursor-pointer"
+            >
+              <User className="h-4 w-4 text-[#5A3520]" />
+              <span>Sign In</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenCart}
@@ -88,6 +121,37 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 {link.label}
               </a>
             ))}
+            <div className="border-t border-[#3B2012]/10 pt-3">
+              {user ? (
+                <div className="flex items-center justify-between px-3 py-1">
+                  <span className="text-sm font-semibold text-[#3B2012]">
+                    Signed in as {user.name} ({user.provider})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onLogout();
+                      setMobileOpen(false);
+                    }}
+                    className="text-xs font-semibold text-red-600 underline cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenAuth();
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#3B2012] px-4 py-2.5 text-sm font-semibold text-[#FCF8F5] cursor-pointer"
+                >
+                  <User className="h-4 w-4 text-[#D4AF37]" />
+                  Sign In (WhatsApp / Email / Gmail)
+                </button>
+              )}
+            </div>
           </nav>
         </div>
       )}

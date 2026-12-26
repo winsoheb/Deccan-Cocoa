@@ -9,10 +9,12 @@ import OrderTracking from './components/OrderTracking';
 import TrustFooter from './components/TrustFooter';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
+import AuthModal from './components/AuthModal';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
 const ORDERS_STORAGE_KEY = 'deccan_cocoa_orders_v1';
+const USER_STORAGE_KEY = 'deccan_cocoa_user_v1';
 
 export default function App() {
   const [cartItems, setCartItems] = useState(() => {
@@ -41,9 +43,18 @@ export default function App() {
     }
   });
   const [activeOrderRef, setActiveOrderRef] = useState('');
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(USER_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
@@ -69,6 +80,18 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [orders]);
+
+  useEffect(() => {
+    try {
+      if (user) {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(USER_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [user]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -141,11 +164,27 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleLoginSuccess = (loggedInUser) => {
+    setUser(loggedInUser);
+    showToast(`Welcome, ${loggedInUser.name}! Signed in via ${loggedInUser.provider}.`);
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    showToast('Signed out successfully.');
+  };
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
-      <Navbar cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
+      <Navbar
+        cartCount={cartCount}
+        onOpenCart={() => setIsCartOpen(true)}
+        user={user}
+        onOpenAuth={() => setIsAuthOpen(true)}
+        onLogout={handleLogout}
+      />
 
       <main>
         <Hero />
@@ -177,10 +216,21 @@ export default function App() {
         onClose={() => setIsCheckoutOpen(false)}
         items={cartItems}
         deliveryNote={deliveryNote}
+        user={user}
+        onOpenAuth={() => {
+          setIsCheckoutOpen(false);
+          setIsAuthOpen(true);
+        }}
         onSaveOrder={handleSaveOrder}
         onTrackOrder={handleTrackOrderFromCheckout}
         onOrderComplete={handleOrderComplete}
         onShowToast={showToast}
+      />
+
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onLoginSuccess={handleLoginSuccess}
       />
 
       {/* Toast Notification */}

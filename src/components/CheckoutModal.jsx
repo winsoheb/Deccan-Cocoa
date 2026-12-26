@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   X,
   MessageCircle,
@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ShieldCheck,
   Clock,
+  UserCheck,
 } from 'lucide-react';
 import { PUNE_AREAS } from '../data/products';
 
@@ -16,15 +17,17 @@ export default function CheckoutModal({
   onClose,
   items,
   deliveryNote,
+  user,
+  onOpenAuth,
   onSaveOrder,
   onTrackOrder,
   onOrderComplete,
   onShowToast,
 }) {
   const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    email: '',
+    name: user?.name || '',
+    phone: user?.phone || '',
+    email: user?.email || '',
     area: PUNE_AREAS[0],
     deliveryDate: '',
     orderType: 'Personal',
@@ -32,6 +35,16 @@ export default function CheckoutModal({
   const [errors, setErrors] = useState({});
   const [submittedSummary, setSubmittedSummary] = useState(null);
   const [razorpayStubStatus, setRazorpayStubStatus] = useState('');
+
+  useEffect(() => {
+    if (!user) return;
+    setForm((prev) => ({
+      ...prev,
+      name: prev.name || user.name || '',
+      phone: prev.phone || user.phone || '',
+      email: prev.email || user.email || '',
+    }));
+  }, [user]);
 
   if (!isOpen) return null;
 
@@ -145,6 +158,24 @@ export default function CheckoutModal({
             <h2 className="mt-1 font-serif text-2xl font-bold text-[#3B2012] sm:text-3xl">
               Delivery &amp; Order Details
             </h2>
+
+            {user ? (
+              <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-50 px-3.5 py-1 text-xs font-medium text-emerald-800">
+                <UserCheck className="h-3.5 w-3.5" />
+                Signed in as {user.name} ({user.provider}) — details pre-filled
+              </div>
+            ) : (
+              <p className="mt-2 text-xs text-[#5A3520]">
+                Want faster checkout?{' '}
+                <button
+                  type="button"
+                  onClick={onOpenAuth}
+                  className="font-bold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
+                >
+                  Quick Sign In with WhatsApp, Email or Gmail
+                </button>
+              </p>
+            )}
 
             {/* Mini Order Summary */}
             <div className="mt-5 rounded-2xl border border-[#3B2012]/10 bg-white p-4">
