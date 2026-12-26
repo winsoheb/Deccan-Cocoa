@@ -49,7 +49,7 @@ export default function Navbar({
           <img
             src="/images/deccan-cocoa-logo.png"
             alt="Deccan Cocoa emblem logo"
-            className="h-11 w-11 rounded-full border border-[#D4AF37]/50 object-cover shadow-xs transition-transform duration-300 group-hover:scale-105"
+            className="animate-logo-reveal h-11 w-11 rounded-full border border-[#D4AF37]/50 object-cover shadow-xs transition-transform duration-300 group-hover:scale-105"
           />
           <div>
             <span className="font-serif text-xl font-bold tracking-tight text-[#3B2012] sm:text-2xl">

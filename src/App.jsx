@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import Navbar from './components/Navbar';
+import SplashLoader from './components/SplashLoader';
 import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
 import CustomBarBuilder from './components/CustomBarBuilder';
@@ -207,6 +208,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
+      <SplashLoader />
       <Navbar
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
