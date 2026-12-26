@@ -19,7 +19,7 @@ export default function CheckoutModal({
   deliveryNote,
   user,
   onOpenAuth,
-  onOpenLegal,
+  onNavigatePolicy,
   onSaveOrder,
   onTrackOrder,
   onOrderComplete,
@@ -309,18 +309,26 @@ export default function CheckoutModal({
                 By placing this order, you agree to our{' '}
                 <button
                   type="button"
-                  onClick={() => onOpenLegal?.('terms')}
+                  onClick={() => onNavigatePolicy?.('/terms-and-conditions')}
                   className="font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
                 >
                   Terms &amp; Conditions
-                </button>{' '}
-                and{' '}
+                </button>
+                ,{' '}
                 <button
                   type="button"
-                  onClick={() => onOpenLegal?.('privacy')}
+                  onClick={() => onNavigatePolicy?.('/privacy-policy')}
                   className="font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
                 >
                   Privacy Policy
+                </button>
+                , and{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigatePolicy?.('/shipping-and-refund-policy')}
+                  className="font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
+                >
+                  Shipping &amp; Refund Policy
                 </button>
                 .
               </p>

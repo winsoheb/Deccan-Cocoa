@@ -8,14 +8,20 @@ import {
   MessageCircle,
 } from 'lucide-react';
 
-export default function TrustFooter({ onOpenLegal }) {
+export default function TrustFooter({ onNavigate, showTrust = true }) {
+  const handlePolicyClick = (e, path) => {
+    e.preventDefault();
+    onNavigate?.(path);
+  };
+
   return (
     <>
       {/* Trust & Quality Section */}
-      <section
-        id="trust"
-        className="border-t border-[#3B2012]/10 bg-[#3B2012] py-14 text-[#FCF8F5]"
-      >
+      {showTrust && (
+        <section
+          id="trust"
+          className="border-t border-[#3B2012]/10 bg-[#3B2012] py-14 text-[#FCF8F5]"
+        >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
@@ -79,76 +85,112 @@ export default function TrustFooter({ onOpenLegal }) {
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#FCF8F5]/80">
                 FSSAI Reg. No:{' '}
-                <span className="font-semibold text-white">21526XXXXXXXXX</span>{' '}
+                <span className="font-semibold text-white">[Your FSSAI Number]</span>{' '}
                 (Pune, Maharashtra).
               </p>
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* Footer */}
-      <footer className="bg-[#29150B] py-10 text-[#FCF8F5]/85">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <footer className="bg-[#29150B] py-12 text-[#FCF8F5]/85">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          {/* Brand Column */}
           <div>
             <p className="font-serif text-2xl font-bold text-[#FCF8F5]">
               Deccan Cocoa
             </p>
-            <p className="mt-1 text-xs italic text-[#D4AF37]">
+            <p className="mt-1.5 text-xs italic text-[#D4AF37]">
               &ldquo;From Deccan&apos;s soil to modern taste.&rdquo;
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-[#FCF8F5]/70">
+              100% handmade, vegetarian artisanal chocolates and luxury gift hampers
+              crafted fresh in Pune, Maharashtra.
+            </p>
+            <p className="mt-2 text-xs text-[#FCF8F5]/70">
+              FSSAI Reg. No: [Your FSSAI Number]
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm">
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#D4AF37]" />
-              Pune, Maharashtra
-            </span>
-            <a
-              href="mailto:winsoheb@gmail.com"
-              className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
-            >
-              <Mail className="h-4 w-4 text-[#D4AF37]" />
-              winsoheb@gmail.com
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
-            >
-              <Instagram className="h-4 w-4 text-[#D4AF37]" />
-              Instagram
-            </a>
-            <a
-              href="https://wa.me/919823000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
-            >
-              <MessageCircle className="h-4 w-4 text-[#D4AF37]" />
-              WhatsApp
-            </a>
+          {/* Policies Column */}
+          <div>
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-[#D4AF37]">
+              Policies
+            </h3>
+            <ul className="mt-3 space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="/terms-and-conditions"
+                  onClick={(e) => handlePolicyClick(e, '/terms-and-conditions')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  Terms &amp; Conditions
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/privacy-policy"
+                  onClick={(e) => handlePolicyClick(e, '/privacy-policy')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/shipping-and-refund-policy"
+                  onClick={(e) => handlePolicyClick(e, '/shipping-and-refund-policy')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  Shipping, Refund &amp; Cancellation Policy
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div>
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-[#D4AF37]">
+              Contact &amp; Connect
+            </h3>
+            <div className="mt-3 flex flex-col space-y-2.5 text-sm">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                Pune, Maharashtra, India
+              </span>
+              <a
+                href="mailto:winsoheb@gmail.com"
+                className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                winsoheb@gmail.com
+              </a>
+              <a
+                href="https://wa.me/919823000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                WhatsApp: [Your WhatsApp Number]
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition hover:text-[#D4AF37]"
+              >
+                <Instagram className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                Instagram
+              </a>
+            </div>
           </div>
         </div>
-        <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-4 pt-6 text-xs text-[#FCF8F5]/65 sm:flex-row sm:px-6 lg:px-8">
+
+        <div className="mx-auto mt-10 border-t border-white/10 px-4 pt-6 text-center text-xs text-[#FCF8F5]/65 sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} Deccan Cocoa, Pune. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onOpenLegal?.('terms')}
-              className="underline decoration-[#D4AF37]/60 underline-offset-4 transition hover:text-[#D4AF37] cursor-pointer"
-            >
-              Terms &amp; Conditions
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenLegal?.('privacy')}
-              className="underline decoration-[#D4AF37]/60 underline-offset-4 transition hover:text-[#D4AF37] cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-          </div>
         </div>
       </footer>
     </>

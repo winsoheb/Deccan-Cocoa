@@ -10,7 +10,11 @@ import TrustFooter from './components/TrustFooter';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import AuthModal from './components/AuthModal';
-import LegalModal from './components/LegalModal';
+import {
+  TermsPage,
+  PrivacyPage,
+  ShippingRefundPage,
+} from './components/LegalPages';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
@@ -56,8 +60,26 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
-  const [legalTab, setLegalTab] = useState('');
+  const [currentPath, setCurrentPath] = useState(
+    () => window.location.pathname || '/'
+  );
   const [toastMessage, setToastMessage] = useState('');
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname || '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateTo = (path) => {
+    if (path !== currentPath) {
+      window.history.pushState({}, '', path);
+      setCurrentPath(path);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     try {
@@ -178,6 +200,11 @@ export default function App() {
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
+  const isPolicyRoute =
+    currentPath === '/terms-and-conditions' ||
+    currentPath === '/privacy-policy' ||
+    currentPath === '/shipping-and-refund-policy';
+
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
       <Navbar
@@ -186,21 +213,41 @@ export default function App() {
         user={user}
         onOpenAuth={() => setIsAuthOpen(true)}
         onLogout={handleLogout}
+        onNavigateHome={() => navigateTo('/')}
       />
 
       <main>
-        <Hero />
-        <ProductCatalog onAddToCart={handleAddToCart} />
-        <CustomBarBuilder onAddToCart={handleAddToCart} />
-        <BulkInquiry onShowToast={showToast} />
-        <OrderTracking
-          orders={orders}
-          activeOrderRef={activeOrderRef}
-          onAdvanceStage={handleAdvanceOrderStage}
-        />
+        {currentPath === '/terms-and-conditions' ? (
+          <TermsPage
+            onNavigateHome={() => navigateTo('/')}
+            onNavigate={navigateTo}
+          />
+        ) : currentPath === '/privacy-policy' ? (
+          <PrivacyPage
+            onNavigateHome={() => navigateTo('/')}
+            onNavigate={navigateTo}
+          />
+        ) : currentPath === '/shipping-and-refund-policy' ? (
+          <ShippingRefundPage
+            onNavigateHome={() => navigateTo('/')}
+            onNavigate={navigateTo}
+          />
+        ) : (
+          <>
+            <Hero />
+            <ProductCatalog onAddToCart={handleAddToCart} />
+            <CustomBarBuilder onAddToCart={handleAddToCart} />
+            <BulkInquiry onShowToast={showToast} />
+            <OrderTracking
+              orders={orders}
+              activeOrderRef={activeOrderRef}
+              onAdvanceStage={handleAdvanceOrderStage}
+            />
+          </>
+        )}
       </main>
 
-      <TrustFooter onOpenLegal={setLegalTab} />
+      <TrustFooter onNavigate={navigateTo} showTrust={!isPolicyRoute} />
 
       <CartDrawer
         isOpen={isCartOpen}
@@ -223,7 +270,10 @@ export default function App() {
           setIsCheckoutOpen(false);
           setIsAuthOpen(true);
         }}
-        onOpenLegal={setLegalTab}
+        onNavigatePolicy={(path) => {
+          setIsCheckoutOpen(false);
+          navigateTo(path);
+        }}
         onSaveOrder={handleSaveOrder}
         onTrackOrder={handleTrackOrderFromCheckout}
         onOrderComplete={handleOrderComplete}
@@ -234,12 +284,6 @@ export default function App() {
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
         onLoginSuccess={handleLoginSuccess}
-      />
-
-      <LegalModal
-        activeTab={legalTab}
-        onChangeTab={setLegalTab}
-        onClose={() => setLegalTab('')}
       />
 
       {/* Toast Notification */}
