@@ -154,3 +154,40 @@ export const PACKAGING_OPTIONS = [
     ribbonStyle: 'corporate',
   },
 ];
+
+export const MESSAGE_PRESETS = [
+  {
+    occasion: 'Couples',
+    messages: [
+      'Made for Each Other ♥',
+      'Sweetest Forever & Always',
+      'Happy Anniversary, My Love',
+      'Shubh Vivah · With Love',
+    ],
+  },
+  {
+    occasion: 'Kids',
+    messages: [
+      'Happy Birthday Little Star!',
+      'Sweet Thanks for Coming!',
+      'Choco-Licious Party Favor',
+      'Superstar’s Special Treat',
+    ],
+  },
+  {
+    occasion: 'Festive',
+    messages: [
+      'Shubh Deepavali · Warm Wishes',
+      'Sweet Celebrations Ahead',
+      'With Love from Pune',
+    ],
+  },
+  {
+    occasion: 'Corporate',
+    messages: [
+      'Thank You for Your Partnership',
+      'Crafted with Appreciation',
+      'Cheers to New Milestones!',
+    ],
+  },
+];

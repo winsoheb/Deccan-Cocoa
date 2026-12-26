@@ -13,6 +13,7 @@ import {
   BASE_OPTIONS,
   TOPPING_OPTIONS,
   PACKAGING_OPTIONS,
+  MESSAGE_PRESETS,
 } from '../data/builderOptions';
 
 function MoldIcon({ shape, active }) {
@@ -418,6 +419,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
     PACKAGING_OPTIONS[0].id
   );
   const [personalNote, setPersonalNote] = useState('');
+  const [noteOccasion, setNoteOccasion] = useState(MESSAGE_PRESETS[0].occasion);
   const [previewMode, setPreviewMode] = useState('craft');
 
   const selectedMold = useMemo(
@@ -708,8 +710,55 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 5. Personal Note / Sleeve Label (Optional)
               </label>
               <p className="mt-1 text-xs text-[#5A3520]">
-                Hand-printed on a gold-bordered sleeve tag (max 60 characters).
+                Pick a quick message for Couples, Kids, Festive, or Corporate gifting — or
+                type your own (max 60 characters).
               </p>
+
+              {/* Occasion Tabs */}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {MESSAGE_PRESETS.map((group) => {
+                  const active = group.occasion === noteOccasion;
+                  return (
+                    <button
+                      key={group.occasion}
+                      type="button"
+                      onClick={() => setNoteOccasion(group.occasion)}
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                        active
+                          ? 'bg-[#3B2012] text-[#D4AF37]'
+                          : 'border border-[#3B2012]/15 bg-[#FCF8F5] text-[#5A3520] hover:border-[#D4AF37]'
+                      }`}
+                    >
+                      {group.occasion}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Quick-fill Message Chips */}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(
+                  MESSAGE_PRESETS.find((g) => g.occasion === noteOccasion)?.messages ||
+                  []
+                ).map((msg) => (
+                  <button
+                    key={msg}
+                    type="button"
+                    onClick={() => {
+                      setPersonalNote(msg);
+                      setPreviewMode('packaged');
+                    }}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+                      personalNote === msg
+                        ? 'border-[#D4AF37] bg-[#FCF8F5] font-semibold text-[#3B2012] ring-1 ring-[#D4AF37]'
+                        : 'border-[#3B2012]/15 bg-white text-[#5A3520] hover:border-[#D4AF37] hover:text-[#3B2012]'
+                    }`}
+                  >
+                    + {msg}
+                  </button>
+                ))}
+              </div>
+
               <input
                 id="custom-bar-note"
                 type="text"
@@ -717,8 +766,8 @@ export default function CustomBarBuilder({ onAddToCart }) {
                 value={personalNote}
                 onChange={(e) => setPersonalNote(e.target.value)}
                 onFocus={() => setPreviewMode('packaged')}
-                placeholder='e.g., "Happy Birthday Aarav!" or "Warm Diwali Wishes"'
-                className="mt-3 w-full rounded-xl border border-[#3B2012]/20 bg-[#FCF8F5] px-4 py-3 text-sm text-[#3B2012] placeholder-[#5A3520]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30"
+                placeholder='e.g., "Happy Birthday Aarav!" or "Made for Each Other ♥"'
+                className="mt-4 w-full rounded-xl border border-[#3B2012]/20 bg-[#FCF8F5] px-4 py-3 text-sm text-[#3B2012] placeholder-[#5A3520]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30"
               />
             </div>
           </div>
