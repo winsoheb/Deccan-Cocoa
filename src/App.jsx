@@ -11,7 +11,6 @@ import TrustFooter from './components/TrustFooter';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import AuthModal from './components/AuthModal';
-import SiteGuide from './components/SiteGuide';
 import {
   TermsPage,
   PrivacyPage,
@@ -74,7 +73,6 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
-  const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState(
     () => window.location.pathname || '/'
   );
@@ -309,13 +307,7 @@ export default function App() {
           </PrivateRouteGate>
         ) : (
           <>
-            <Hero
-              onStartTour={() => {
-                setIsGuideOpen(true);
-                const el = document.getElementById('catalog');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-            />
+            <Hero />
             <ProductCatalog onAddToCart={handleAddToCart} />
             <CustomBarBuilder onAddToCart={handleAddToCart} />
             <BulkInquiry onShowToast={showToast} />
@@ -360,14 +352,6 @@ export default function App() {
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
         onLoginSuccess={handleLoginSuccess}
-      />
-
-      <SiteGuide
-        isOpen={isGuideOpen}
-        onOpen={() => setIsGuideOpen(true)}
-        onClose={() => setIsGuideOpen(false)}
-        onNavigate={navigateTo}
-        user={user}
       />
 
       {/* Toast Notification */}

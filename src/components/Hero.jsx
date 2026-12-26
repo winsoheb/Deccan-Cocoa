@@ -1,7 +1,7 @@
-import { ArrowRight, Sparkles, MapPin, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, Sparkles, MapPin, ShieldCheck } from 'lucide-react';
 import ChocolateFountainBg from './ChocolateFountainBg';
 
-export default function Hero({ onStartTour }) {
+export default function Hero() {
   return (
     <section
       id="top"
@@ -58,14 +58,6 @@ export default function Hero({ onStartTour }) {
               <Sparkles className="h-4 w-4 text-[#D4AF37]" />
               Build Your Custom Bar
             </a>
-            <button
-              type="button"
-              onClick={onStartTour}
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold text-[#5A3520] underline decoration-[#D4AF37]/70 underline-offset-4 transition hover:text-[#3B2012] cursor-pointer"
-            >
-              <Compass className="h-4 w-4 text-[#D4AF37]" />
-              Guided Tour
-            </button>
           </div>
 
           <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#3B2012]/10 pt-6">

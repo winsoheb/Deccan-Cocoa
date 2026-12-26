@@ -104,15 +104,6 @@
   }
 }
 
-@keyframes guideFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
 .animate-choc-flow {
   stroke-dasharray: 28 14;
   animation: chocFlow 2.6s linear infinite;
@@ -127,18 +118,13 @@
   animation: chocWave 3.2s ease-in-out infinite;
 }
 
-.animate-guide-float {
-  animation: guideFloat 2.8s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-logo-reveal,
   .animate-fade-up-slow,
   .animate-gold-ring,
   .animate-choc-flow,
   .animate-choc-flow-slow,
-  .animate-choc-wave,
-  .animate-guide-float {
+  .animate-choc-wave {
     animation: none !important;
   }
 }
