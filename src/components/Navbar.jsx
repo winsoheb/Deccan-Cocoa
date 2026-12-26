@@ -7,7 +7,7 @@ export default function Navbar({
   user,
   onOpenAuth,
   onLogout,
-  onNavigateHome,
+  onNavigate,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -16,16 +16,21 @@ export default function Navbar({
     { label: 'Build Your Bar', href: '#custom-builder' },
     { label: 'Bulk & Corporate', href: '#bulk-inquiry' },
     { label: 'Track Order', href: '#track-order' },
-    { label: 'Quality & Trust', href: '#trust' },
+    { label: 'Reviews', href: '/reviews', isRoute: true },
   ];
 
-  const handleLinkClick = (e, href) => {
+  const handleLinkClick = (e, link) => {
     setMobileOpen(false);
+    if (link.isRoute) {
+      e.preventDefault();
+      onNavigate?.(link.href);
+      return;
+    }
     if (window.location.pathname !== '/') {
       e.preventDefault();
-      onNavigateHome?.();
+      onNavigate?.('/');
       setTimeout(() => {
-        const id = href.replace('#', '');
+        const id = link.href.replace('#', '');
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 60);
@@ -41,7 +46,7 @@ export default function Navbar({
           onClick={(e) => {
             if (window.location.pathname !== '/') {
               e.preventDefault();
-              onNavigateHome?.();
+              onNavigate?.('/');
             }
           }}
           className="group flex items-center gap-3"
@@ -67,7 +72,7 @@ export default function Navbar({
             <a
               key={link.href}
               href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
+              onClick={(e) => handleLinkClick(e, link)}
               className="text-sm font-medium text-[#5A3520] transition-colors hover:text-[#3B2012] hover:underline hover:decoration-[#D4AF37] hover:decoration-2 hover:underline-offset-8"
             >
               {link.label}
@@ -139,7 +144,7 @@ export default function Navbar({
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
+                onClick={(e) => handleLinkClick(e, link)}
                 className="rounded-lg px-3 py-2 text-base font-medium text-[#3B2012] transition-colors hover:bg-[#3B2012]/5"
               >
                 {link.label}

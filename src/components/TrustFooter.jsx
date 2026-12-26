@@ -156,6 +156,15 @@ export default function TrustFooter({ onNavigate, showTrust = true }) {
                   Shipping, Refund &amp; Cancellation Policy
                 </a>
               </li>
+              <li>
+                <a
+                  href="/reviews"
+                  onClick={(e) => handlePolicyClick(e, '/reviews')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  Customer Reviews
+                </a>
+              </li>
             </ul>
           </div>
 

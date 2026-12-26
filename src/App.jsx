@@ -17,11 +17,13 @@ import {
   PrivacyPage,
   ShippingRefundPage,
 } from './components/LegalPages';
+import ReviewsPage, { INITIAL_REVIEWS } from './components/ReviewsPage';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
 const ORDERS_STORAGE_KEY = 'deccan_cocoa_orders_v1';
 const USER_STORAGE_KEY = 'deccan_cocoa_user_v1';
+const REVIEWS_STORAGE_KEY = 'deccan_cocoa_reviews_v1';
 
 export default function App() {
   const [cartItems, setCartItems] = useState(() => {
@@ -56,6 +58,14 @@ export default function App() {
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
+    }
+  });
+  const [reviews, setReviews] = useState(() => {
+    try {
+      const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : INITIAL_REVIEWS;
+    } catch {
+      return INITIAL_REVIEWS;
     }
   });
 
@@ -119,6 +129,14 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [user]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [reviews]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -201,12 +219,17 @@ export default function App() {
     showToast('Signed out successfully.');
   };
 
+  const handleAddReview = (newReview) => {
+    setReviews((prev) => [newReview, ...prev]);
+  };
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  const isPolicyRoute =
+  const isSubPage =
     currentPath === '/terms-and-conditions' ||
     currentPath === '/privacy-policy' ||
-    currentPath === '/shipping-and-refund-policy';
+    currentPath === '/shipping-and-refund-policy' ||
+    currentPath === '/reviews';
 
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
@@ -217,7 +240,7 @@ export default function App() {
         user={user}
         onOpenAuth={() => setIsAuthOpen(true)}
         onLogout={handleLogout}
-        onNavigateHome={() => navigateTo('/')}
+        onNavigate={navigateTo}
       />
 
       <main>
@@ -235,6 +258,13 @@ export default function App() {
           <ShippingRefundPage
             onNavigateHome={() => navigateTo('/')}
             onNavigate={navigateTo}
+          />
+        ) : currentPath === '/reviews' ? (
+          <ReviewsPage
+            reviews={reviews}
+            onAddReview={handleAddReview}
+            onNavigateHome={() => navigateTo('/')}
+            onShowToast={showToast}
           />
         ) : (
           <>
@@ -257,7 +287,7 @@ export default function App() {
         )}
       </main>
 
-      <TrustFooter onNavigate={navigateTo} showTrust={!isPolicyRoute} />
+      <TrustFooter onNavigate={navigateTo} showTrust={!isSubPage} />
 
       <CartDrawer
         isOpen={isCartOpen}
