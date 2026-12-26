@@ -17,7 +17,7 @@ export const PRODUCTS = [
     priceRange: '₹120 – ₹180',
     description:
       '100% handmade 4-cavity gift box featuring hand-poured roasted almond, fruit crunch, and silk-smooth pralines tied with a champagne ribbon.',
-    image: '/images/mini-festive-box.svg',
+    image: '/images/mini-festive-box.png',
     badge: 'Bestseller',
   },
   {
@@ -30,7 +30,7 @@ export const PRODUCTS = [
     priceRange: '₹200 – ₹280',
     description:
       'Our signature 6-cavity keepsake box, hand-tempered in small batches for family celebrations, housewarmings, and thoughtful Pune gifting.',
-    image: '/images/classic-gift-box.jpg',
+    image: '/images/classic-gift-box.png',
     badge: 'Popular',
   },
   {
@@ -43,7 +43,7 @@ export const PRODUCTS = [
     priceRange: '₹350 – ₹600',
     description:
       'An opulent 8 to 12 cavity assortment finished by hand with edible gold accents, roasted dry fruits, and slow-tempered artisanal chocolates.',
-    image: '/images/premium-assorted-box.svg',
+    image: '/images/premium-assorted-box.png',
     badge: 'Luxury Pick',
   },
   {
@@ -56,7 +56,7 @@ export const PRODUCTS = [
     priceRange: '₹600 – ₹1,800+',
     description:
       'Tailored luxury hampers with custom logo sleeves or wedding monograms, assorted bars, and gourmet nut jars. Flexible MOQ: 10–25+ boxes.',
-    image: '/images/corporate-hamper.svg',
+    image: '/images/corporate-hamper.png',
     badge: 'B2B & Weddings',
   },
   {
@@ -69,7 +69,7 @@ export const PRODUCTS = [
     priceRange: '₹150 – ₹240',
     description:
       'Thick, hand-tempered 100g chocolate slab loaded with toasted California almonds and sea-salt caramel crunch.',
-    image: '/images/hero-chocolate.svg',
+    image: '/images/artisanal-signature-bar.png',
     badge: 'Handcrafted',
   },
   {
@@ -82,7 +82,7 @@ export const PRODUCTS = [
     priceRange: '₹120 – ₹180',
     description:
       'Kid-favorite creamy milk chocolate bars topped with crunchy choco chips and festive sprinkles, with personalized birthday name tags.',
-    image: '/images/kids-return-gift.jpg',
+    image: '/images/kids-return-gift.png',
     badge: 'Party Favorite',
   },
 ];

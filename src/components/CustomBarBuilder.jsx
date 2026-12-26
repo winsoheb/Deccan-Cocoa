@@ -472,7 +472,7 @@ export default function CustomBarBuilder({ onAddToCart }) {
       name: `Handmade ${selectedMold.name.replace(' Mold', '')}`,
       subtitle: `${selectedBase.name} • ${toppingNames} • ${selectedPackaging.name}${notePart}`,
       price: totalPrice,
-      image: '/images/hero-chocolate.svg',
+      image: '/images/artisanal-signature-bar.png',
       isCustom: true,
     });
   };

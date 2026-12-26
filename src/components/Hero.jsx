@@ -81,8 +81,8 @@ export default function Hero() {
           <div className="relative mx-auto max-w-lg lg:max-w-none">
             <div className="overflow-hidden rounded-3xl border border-[#D4AF37]/30 bg-white p-3 shadow-xl">
               <img
-                src="/images/hero-chocolate.svg"
-                alt="Deccan Cocoa handcrafted artisanal chocolate bars and pralines with roasted almonds and gold leaf"
+                src="/images/hero-chocolate.png"
+                alt="Deccan Cocoa handcrafted artisanal chocolate bar wrapped in botanical gold foil with almonds, pistachios, and dried orange"
                 className="h-auto w-full rounded-2xl object-cover"
               />
             </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShoppingBag, Menu, X, Sparkles, User, LogOut } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, LogOut } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -46,9 +46,11 @@ export default function Navbar({
           }}
           className="group flex items-center gap-3"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B2012] text-[#D4AF37] shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <Sparkles className="h-5 w-5" />
-          </div>
+          <img
+            src="/images/deccan-cocoa-logo.png"
+            alt="Deccan Cocoa emblem logo"
+            className="h-11 w-11 rounded-full border border-[#D4AF37]/50 object-cover shadow-xs transition-transform duration-300 group-hover:scale-105"
+          />
           <div>
             <span className="font-serif text-xl font-bold tracking-tight text-[#3B2012] sm:text-2xl">
               Deccan Cocoa

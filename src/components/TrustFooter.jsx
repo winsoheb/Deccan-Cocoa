@@ -99,12 +99,21 @@ export default function TrustFooter({ onNavigate, showTrust = true }) {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
           {/* Brand Column */}
           <div>
-            <p className="font-serif text-2xl font-bold text-[#FCF8F5]">
-              Deccan Cocoa
-            </p>
-            <p className="mt-1.5 text-xs italic text-[#D4AF37]">
-              &ldquo;From Deccan&apos;s soil to modern taste.&rdquo;
-            </p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/deccan-cocoa-logo.png"
+                alt="Deccan Cocoa logo"
+                className="h-12 w-12 rounded-full border border-[#D4AF37]/50 object-cover"
+              />
+              <div>
+                <p className="font-serif text-2xl font-bold text-[#FCF8F5]">
+                  Deccan Cocoa
+                </p>
+                <p className="text-xs italic text-[#D4AF37]">
+                  &ldquo;From Deccan&apos;s soil to modern taste.&rdquo;
+                </p>
+              </div>
+            </div>
             <p className="mt-3 text-xs leading-relaxed text-[#FCF8F5]/70">
               100% handmade, vegetarian artisanal chocolates and luxury gift hampers
               crafted fresh in Pune, Maharashtra.
