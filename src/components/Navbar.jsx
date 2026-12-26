@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShoppingBag, Menu, X, User, LogOut, Lock } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, LogOut } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -16,7 +16,12 @@ export default function Navbar({
     { label: 'Build Your Bar', href: '#custom-builder' },
     { label: 'Bulk & Corporate', href: '#bulk-inquiry' },
     { label: 'Reviews', href: '/reviews', isRoute: true },
-    { label: 'Track Order', href: '/track-order', isRoute: true, isPrivate: true },
+    ...(user
+      ? [
+          { label: 'Track Order', href: '/track-order', isRoute: true },
+          { label: 'My Orders', href: '/my-orders', isRoute: true },
+        ]
+      : []),
   ];
 
   const handleLinkClick = (e, link) => {
@@ -73,11 +78,8 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link)}
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#5A3520] transition-colors hover:text-[#3B2012] hover:underline hover:decoration-[#D4AF37] hover:decoration-2 hover:underline-offset-8"
+              className="text-sm font-medium text-[#5A3520] transition-colors hover:text-[#3B2012] hover:underline hover:decoration-[#D4AF37] hover:decoration-2 hover:underline-offset-8"
             >
-              {link.isPrivate && !user && (
-                <Lock className="h-3 w-3 text-[#D4AF37]" />
-              )}
               {link.label}
             </a>
           ))}

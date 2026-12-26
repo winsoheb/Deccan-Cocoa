@@ -323,7 +323,7 @@ export default function App() {
         )}
       </main>
 
-      <TrustFooter onNavigate={navigateTo} showTrust={!isSubPage} />
+      <TrustFooter onNavigate={navigateTo} showTrust={!isSubPage} user={user} />
 
       <CartDrawer
         isOpen={isCartOpen}
@@ -367,6 +367,7 @@ export default function App() {
         onOpen={() => setIsGuideOpen(true)}
         onClose={() => setIsGuideOpen(false)}
         onNavigate={navigateTo}
+        user={user}
       />
 
       {/* Toast Notification */}

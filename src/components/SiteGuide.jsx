@@ -8,7 +8,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-const GUIDE_STEPS = [
+const PUBLIC_GUIDE_STEPS = [
   {
     id: 'catalog',
     badge: 'Step 1 of 4',
@@ -31,22 +31,35 @@ const GUIDE_STEPS = [
     title: 'Corporate, Wedding & Return Gifts',
     description:
       'Request custom quotes with flexible MOQ (10–25+ boxes), logo sleeves, and personalized birthday tags.',
-    cta: 'Next: Live Tracking',
+    cta: 'Next: Customer Reviews',
   },
   {
-    id: 'track-order',
-    route: '/track-order',
+    id: 'reviews',
+    route: '/reviews',
     badge: 'Step 4 of 4',
-    title: 'Private Order Tracking',
+    title: 'Pune Customer Reviews',
     description:
-      'Sign in anytime to follow your handmade order from tempering Morde cocoa in Pune to doorstep delivery.',
+      'Read verified stories from families, weddings, and corporate teams across Pune who gifted Deccan Cocoa.',
     cta: 'Finish Tour',
   },
 ];
 
-export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate }) {
+const PRIVATE_STEP = {
+  id: 'track-order',
+  route: '/track-order',
+  badge: 'Step 4 of 4',
+  title: 'Track Your Handmade Order',
+  description:
+    'Follow your live order from tempering Morde cocoa in our Pune kitchen to doorstep delivery.',
+  cta: 'Finish Tour',
+};
+
+export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate, user }) {
   const [stepIndex, setStepIndex] = useState(0);
-  const currentStep = GUIDE_STEPS[stepIndex];
+  const steps = user
+    ? [...PUBLIC_GUIDE_STEPS.slice(0, 3), PRIVATE_STEP]
+    : PUBLIC_GUIDE_STEPS;
+  const currentStep = steps[stepIndex] || steps[0];
 
   const scrollToSection = (step) => {
     if (step.route) {
@@ -75,14 +88,14 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate }) {
   const handleStartTour = () => {
     setStepIndex(0);
     onOpen();
-    scrollToSection(GUIDE_STEPS[0]);
+    scrollToSection(steps[0]);
   };
 
   const handleNext = () => {
-    if (stepIndex < GUIDE_STEPS.length - 1) {
+    if (stepIndex < steps.length - 1) {
       const next = stepIndex + 1;
       setStepIndex(next);
-      scrollToSection(GUIDE_STEPS[next]);
+      scrollToSection(steps[next]);
     } else {
       onClose();
     }
@@ -140,7 +153,7 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate }) {
 
           {/* Progress Dots */}
           <div className="mt-4 flex items-center gap-1.5">
-            {GUIDE_STEPS.map((step, idx) => (
+            {steps.map((step, idx) => (
               <button
                 key={step.id}
                 type="button"
@@ -176,7 +189,7 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate }) {
               onClick={handleNext}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#3B2012] shadow-sm transition hover:bg-[#E8D28A] cursor-pointer"
             >
-              {stepIndex === GUIDE_STEPS.length - 1 ? (
+              {stepIndex === steps.length - 1 ? (
                 <>
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   {currentStep.cta}
