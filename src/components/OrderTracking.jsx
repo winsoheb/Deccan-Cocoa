@@ -11,6 +11,8 @@ import {
   Clock,
   MapPin,
   ArrowRight,
+  ArrowLeft,
+  Package,
 } from 'lucide-react';
 
 export const ORDER_STAGES = [
@@ -80,7 +82,13 @@ const SAMPLE_ORDER = {
 
 const WHATSAPP_NUMBER = '919823000000';
 
-export default function OrderTracking({ orders, activeOrderRef, onAdvanceStage }) {
+export default function OrderTracking({
+  orders,
+  activeOrderRef,
+  onAdvanceStage,
+  onNavigateHome,
+  onOpenMyOrders,
+}) {
   const [searchInput, setSearchInput] = useState(activeOrderRef || SAMPLE_ORDER.orderRef);
   const [selectedOrderRef, setSelectedOrderRef] = useState(
     activeOrderRef || SAMPLE_ORDER.orderRef
@@ -135,9 +143,32 @@ export default function OrderTracking({ orders, activeOrderRef, onAdvanceStage }
   return (
     <section
       id="track-order"
-      className="border-t border-[#3B2012]/10 bg-[#F5EDE6]/60 py-16 sm:py-20"
+      className="min-h-[78vh] bg-[#FCF8F5] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Top Navigation Controls */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onNavigateHome}
+            className="inline-flex items-center gap-2 rounded-full border border-[#3B2012]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#3B2012] shadow-xs transition hover:border-[#D4AF37] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 text-[#D4AF37]" />
+            Back to Home
+          </button>
+
+          {onOpenMyOrders && (
+            <button
+              type="button"
+              onClick={onOpenMyOrders}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white px-4 py-2 text-xs font-semibold text-[#3B2012] shadow-xs transition hover:border-[#D4AF37] cursor-pointer"
+            >
+              <Package className="h-3.5 w-3.5 text-[#D4AF37]" />
+              View All My Orders
+            </button>
+          )}
+        </div>
+
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#5A3520]">

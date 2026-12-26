@@ -18,6 +18,8 @@ import {
   ShippingRefundPage,
 } from './components/LegalPages';
 import ReviewsPage, { INITIAL_REVIEWS } from './components/ReviewsPage';
+import PrivateRouteGate from './components/PrivateRouteGate';
+import MyOrdersPage from './components/MyOrdersPage';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
@@ -205,8 +207,7 @@ export default function App() {
     setCartItems([]);
     setDeliveryNote('');
     setIsCheckoutOpen(false);
-    const el = document.getElementById('track-order');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    navigateTo('/track-order');
   };
 
   const handleLoginSuccess = (loggedInUser) => {
@@ -229,7 +230,9 @@ export default function App() {
     currentPath === '/terms-and-conditions' ||
     currentPath === '/privacy-policy' ||
     currentPath === '/shipping-and-refund-policy' ||
-    currentPath === '/reviews';
+    currentPath === '/reviews' ||
+    currentPath === '/track-order' ||
+    currentPath === '/my-orders';
 
   return (
     <div className="min-h-screen bg-[#FCF8F5] text-[#3B2012]">
@@ -266,6 +269,44 @@ export default function App() {
             onNavigateHome={() => navigateTo('/')}
             onShowToast={showToast}
           />
+        ) : currentPath === '/track-order' ? (
+          <PrivateRouteGate
+            user={user}
+            title="Track Your Handmade Order"
+            description="Order tracking is private to your account. Sign in with WhatsApp, Email, or Google to view your live kitchen-to-doorstep timeline."
+            onOpenAuth={() => setIsAuthOpen(true)}
+            onNavigateHome={() => navigateTo('/')}
+          >
+            <OrderTracking
+              orders={orders}
+              activeOrderRef={activeOrderRef}
+              onAdvanceStage={handleAdvanceOrderStage}
+              onNavigateHome={() => navigateTo('/')}
+              onOpenMyOrders={() => navigateTo('/my-orders')}
+            />
+          </PrivateRouteGate>
+        ) : currentPath === '/my-orders' ? (
+          <PrivateRouteGate
+            user={user}
+            title="My Orders & Account"
+            description="Sign in with WhatsApp, Email, or Google to view your personal order history and saved details."
+            onOpenAuth={() => setIsAuthOpen(true)}
+            onNavigateHome={() => navigateTo('/')}
+          >
+            <MyOrdersPage
+              user={user}
+              orders={orders}
+              onTrackOrder={(ref) => {
+                if (ref) setActiveOrderRef(ref);
+                navigateTo('/track-order');
+              }}
+              onNavigateHome={() => navigateTo('/')}
+              onLogout={() => {
+                handleLogout();
+                navigateTo('/');
+              }}
+            />
+          </PrivateRouteGate>
         ) : (
           <>
             <Hero
@@ -278,11 +319,6 @@ export default function App() {
             <ProductCatalog onAddToCart={handleAddToCart} />
             <CustomBarBuilder onAddToCart={handleAddToCart} />
             <BulkInquiry onShowToast={showToast} />
-            <OrderTracking
-              orders={orders}
-              activeOrderRef={activeOrderRef}
-              onAdvanceStage={handleAdvanceOrderStage}
-            />
           </>
         )}
       </main>
@@ -330,7 +366,7 @@ export default function App() {
         isOpen={isGuideOpen}
         onOpen={() => setIsGuideOpen(true)}
         onClose={() => setIsGuideOpen(false)}
-        onNavigateHome={() => navigateTo('/')}
+        onNavigate={navigateTo}
       />
 
       {/* Toast Notification */}

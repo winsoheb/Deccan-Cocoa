@@ -165,6 +165,24 @@ export default function TrustFooter({ onNavigate, showTrust = true }) {
                   Customer Reviews
                 </a>
               </li>
+              <li>
+                <a
+                  href="/track-order"
+                  onClick={(e) => handlePolicyClick(e, '/track-order')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  Track Order (Private)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/my-orders"
+                  onClick={(e) => handlePolicyClick(e, '/my-orders')}
+                  className="transition hover:text-[#D4AF37]"
+                >
+                  My Orders &amp; Account
+                </a>
+              </li>
             </ul>
           </div>
 

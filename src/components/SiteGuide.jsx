@@ -35,21 +35,26 @@ const GUIDE_STEPS = [
   },
   {
     id: 'track-order',
+    route: '/track-order',
     badge: 'Step 4 of 4',
-    title: 'Track Your Handmade Journey',
+    title: 'Private Order Tracking',
     description:
-      'Follow every milestone from tempering Morde cocoa in our Pune kitchen to ribboning your box and doorstep delivery.',
+      'Sign in anytime to follow your handmade order from tempering Morde cocoa in Pune to doorstep delivery.',
     cta: 'Finish Tour',
   },
 ];
 
-export default function SiteGuide({ isOpen, onOpen, onClose, onNavigateHome }) {
+export default function SiteGuide({ isOpen, onOpen, onClose, onNavigate }) {
   const [stepIndex, setStepIndex] = useState(0);
   const currentStep = GUIDE_STEPS[stepIndex];
 
-  const scrollToSection = (sectionId) => {
+  const scrollToSection = (step) => {
+    if (step.route) {
+      onNavigate?.(step.route);
+      return;
+    }
     const scrollNow = () => {
-      const el = document.getElementById(sectionId);
+      const el = document.getElementById(step.id);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         el.classList.add('ring-2', 'ring-[#D4AF37]', 'ring-offset-4');
@@ -60,7 +65,7 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigateHome }) {
     };
 
     if (window.location.pathname !== '/') {
-      onNavigateHome?.();
+      onNavigate?.('/');
       setTimeout(scrollNow, 120);
     } else {
       scrollNow();
@@ -70,14 +75,14 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigateHome }) {
   const handleStartTour = () => {
     setStepIndex(0);
     onOpen();
-    scrollToSection(GUIDE_STEPS[0].id);
+    scrollToSection(GUIDE_STEPS[0]);
   };
 
   const handleNext = () => {
     if (stepIndex < GUIDE_STEPS.length - 1) {
       const next = stepIndex + 1;
       setStepIndex(next);
-      scrollToSection(GUIDE_STEPS[next].id);
+      scrollToSection(GUIDE_STEPS[next]);
     } else {
       onClose();
     }
@@ -87,7 +92,7 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigateHome }) {
     if (stepIndex > 0) {
       const prev = stepIndex - 1;
       setStepIndex(prev);
-      scrollToSection(GUIDE_STEPS[prev].id);
+      scrollToSection(GUIDE_STEPS[prev]);
     }
   };
 
@@ -141,7 +146,7 @@ export default function SiteGuide({ isOpen, onOpen, onClose, onNavigateHome }) {
                 type="button"
                 onClick={() => {
                   setStepIndex(idx);
-                  scrollToSection(step.id);
+                  scrollToSection(step);
                 }}
                 aria-label={`Go to ${step.title}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${

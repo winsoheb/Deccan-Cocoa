@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShoppingBag, Menu, X, User, LogOut } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, LogOut, Lock } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -15,8 +15,8 @@ export default function Navbar({
     { label: 'Catalog', href: '#catalog' },
     { label: 'Build Your Bar', href: '#custom-builder' },
     { label: 'Bulk & Corporate', href: '#bulk-inquiry' },
-    { label: 'Track Order', href: '#track-order' },
     { label: 'Reviews', href: '/reviews', isRoute: true },
+    { label: 'Track Order', href: '/track-order', isRoute: true, isPrivate: true },
   ];
 
   const handleLinkClick = (e, link) => {
@@ -73,8 +73,11 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link)}
-              className="text-sm font-medium text-[#5A3520] transition-colors hover:text-[#3B2012] hover:underline hover:decoration-[#D4AF37] hover:decoration-2 hover:underline-offset-8"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#5A3520] transition-colors hover:text-[#3B2012] hover:underline hover:decoration-[#D4AF37] hover:decoration-2 hover:underline-offset-8"
             >
+              {link.isPrivate && !user && (
+                <Lock className="h-3 w-3 text-[#D4AF37]" />
+              )}
               {link.label}
             </a>
           ))}
@@ -84,10 +87,17 @@ export default function Navbar({
         <div className="flex items-center gap-2.5">
           {user ? (
             <div className="hidden items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white py-1.5 pr-3 pl-2 text-xs font-semibold text-[#3B2012] shadow-xs sm:inline-flex">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3B2012] text-[11px] font-bold text-[#D4AF37]">
-                {user.name.charAt(0).toUpperCase()}
-              </span>
-              <span className="max-w-24 truncate">{user.name}</span>
+              <button
+                type="button"
+                onClick={() => onNavigate?.('/my-orders')}
+                className="flex items-center gap-2 hover:text-[#5A3520] cursor-pointer"
+                title="View My Orders"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3B2012] text-[11px] font-bold text-[#D4AF37]">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="max-w-24 truncate">{user.name}</span>
+              </button>
               <button
                 type="button"
                 onClick={onLogout}
@@ -153,9 +163,16 @@ export default function Navbar({
             <div className="border-t border-[#3B2012]/10 pt-3">
               {user ? (
                 <div className="flex items-center justify-between px-3 py-1">
-                  <span className="text-sm font-semibold text-[#3B2012]">
-                    Signed in as {user.name} ({user.provider})
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onNavigate?.('/my-orders');
+                    }}
+                    className="text-sm font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
+                  >
+                    My Orders ({user.name})
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
