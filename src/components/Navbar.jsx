@@ -8,6 +8,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
     { label: 'Catalog', href: '#catalog' },
     { label: 'Build Your Bar', href: '#custom-builder' },
     { label: 'Bulk & Corporate', href: '#bulk-inquiry' },
+    { label: 'Track Order', href: '#track-order' },
     { label: 'Quality & Trust', href: '#trust' },
   ];
 

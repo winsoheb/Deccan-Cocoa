@@ -52,11 +52,10 @@ export default function ProductCatalog({ onAddToCart }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all cursor-pointer ${
-                  isActive
+                className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all cursor-pointer ${isActive
                     ? 'bg-[#3B2012] text-[#FCF8F5] shadow-md'
                     : 'border border-[#3B2012]/15 bg-white text-[#5A3520] hover:border-[#D4AF37] hover:text-[#3B2012]'
-                }`}
+                  }`}
               >
                 {category}
               </button>

@@ -5,12 +5,14 @@ import Hero from './components/Hero';
 import ProductCatalog from './components/ProductCatalog';
 import CustomBarBuilder from './components/CustomBarBuilder';
 import BulkInquiry from './components/BulkInquiry';
+import OrderTracking from './components/OrderTracking';
 import TrustFooter from './components/TrustFooter';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
+const ORDERS_STORAGE_KEY = 'deccan_cocoa_orders_v1';
 
 export default function App() {
   const [cartItems, setCartItems] = useState(() => {
@@ -29,6 +31,16 @@ export default function App() {
       return '';
     }
   });
+
+  const [orders, setOrders] = useState(() => {
+    try {
+      const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [activeOrderRef, setActiveOrderRef] = useState('');
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -49,6 +61,14 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [deliveryNote]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [orders]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -99,6 +119,28 @@ export default function App() {
     showToast('Order bag cleared. Thank you for choosing Deccan Cocoa!');
   };
 
+  const handleSaveOrder = (newOrder) => {
+    setOrders((prev) => [newOrder, ...prev]);
+    setActiveOrderRef(newOrder.orderRef);
+  };
+
+  const handleAdvanceOrderStage = (orderRef, nextStage) => {
+    setOrders((prev) =>
+      prev.map((order) =>
+        order.orderRef === orderRef ? { ...order, currentStage: nextStage } : order
+      )
+    );
+  };
+
+  const handleTrackOrderFromCheckout = (orderRef) => {
+    setActiveOrderRef(orderRef);
+    setCartItems([]);
+    setDeliveryNote('');
+    setIsCheckoutOpen(false);
+    const el = document.getElementById('track-order');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -110,6 +152,11 @@ export default function App() {
         <ProductCatalog onAddToCart={handleAddToCart} />
         <CustomBarBuilder onAddToCart={handleAddToCart} />
         <BulkInquiry onShowToast={showToast} />
+        <OrderTracking
+          orders={orders}
+          activeOrderRef={activeOrderRef}
+          onAdvanceStage={handleAdvanceOrderStage}
+        />
       </main>
 
       <TrustFooter />
@@ -130,6 +177,8 @@ export default function App() {
         onClose={() => setIsCheckoutOpen(false)}
         items={cartItems}
         deliveryNote={deliveryNote}
+        onSaveOrder={handleSaveOrder}
+        onTrackOrder={handleTrackOrderFromCheckout}
         onOrderComplete={handleOrderComplete}
         onShowToast={showToast}
       />

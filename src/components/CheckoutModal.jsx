@@ -5,6 +5,7 @@ import {
   CreditCard,
   CheckCircle2,
   ShieldCheck,
+  Clock,
 } from 'lucide-react';
 import { PUNE_AREAS } from '../data/products';
 
@@ -15,6 +16,8 @@ export default function CheckoutModal({
   onClose,
   items,
   deliveryNote,
+  onSaveOrder,
+  onTrackOrder,
   onOrderComplete,
   onShowToast,
 }) {
@@ -86,12 +89,20 @@ export default function CheckoutModal({
     if (!validate()) return;
 
     const orderRef = `DC-${Date.now().toString().slice(-6)}`;
-    setSubmittedSummary({
+    const newOrder = {
       orderRef,
       whatsappUrl: buildWhatsAppUrl(),
       subtotal,
+      items: [...items],
+      currentStage: 0,
+      createdAt: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       ...form,
-    });
+    };
+    setSubmittedSummary(newOrder);
+    onSaveOrder?.(newOrder);
     setRazorpayStubStatus('');
   };
 
@@ -332,6 +343,20 @@ export default function CheckoutModal({
               >
                 <CreditCard className="h-5 w-5 text-[#D4AF37]" />
                 Pay Online via Razorpay / UPI (Stub)
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const ref = submittedSummary.orderRef;
+                  setSubmittedSummary(null);
+                  setRazorpayStubStatus('');
+                  onTrackOrder?.(ref);
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#3B2012] px-6 py-3.5 text-sm font-bold text-[#D4AF37] shadow-md transition hover:bg-[#5A3520] cursor-pointer"
+              >
+                <Clock className="h-4 w-4" />
+                Track This Order Live (#{submittedSummary.orderRef})
               </button>
             </div>
 
