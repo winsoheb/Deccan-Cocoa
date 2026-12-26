@@ -10,6 +10,7 @@ import TrustFooter from './components/TrustFooter';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import AuthModal from './components/AuthModal';
+import LegalModal from './components/LegalModal';
 
 const CART_STORAGE_KEY = 'deccan_cocoa_cart_v1';
 const NOTE_STORAGE_KEY = 'deccan_cocoa_note_v1';
@@ -55,6 +56,7 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState('');
   const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
@@ -198,7 +200,7 @@ export default function App() {
         />
       </main>
 
-      <TrustFooter />
+      <TrustFooter onOpenLegal={setLegalTab} />
 
       <CartDrawer
         isOpen={isCartOpen}
@@ -221,6 +223,7 @@ export default function App() {
           setIsCheckoutOpen(false);
           setIsAuthOpen(true);
         }}
+        onOpenLegal={setLegalTab}
         onSaveOrder={handleSaveOrder}
         onTrackOrder={handleTrackOrderFromCheckout}
         onOrderComplete={handleOrderComplete}
@@ -231,6 +234,12 @@ export default function App() {
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
         onLoginSuccess={handleLoginSuccess}
+      />
+
+      <LegalModal
+        activeTab={legalTab}
+        onChangeTab={setLegalTab}
+        onClose={() => setLegalTab('')}
       />
 
       {/* Toast Notification */}

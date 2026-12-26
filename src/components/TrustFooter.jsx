@@ -8,7 +8,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 
-export default function TrustFooter() {
+export default function TrustFooter({ onOpenLegal }) {
   return (
     <>
       {/* Trust & Quality Section */}
@@ -131,8 +131,24 @@ export default function TrustFooter() {
             </a>
           </div>
         </div>
-        <div className="mx-auto mt-8 max-w-7xl border-t border-white/10 px-4 pt-6 text-center text-xs text-[#FCF8F5]/60 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} Deccan Cocoa, Pune. All rights reserved.
+        <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-4 pt-6 text-xs text-[#FCF8F5]/65 sm:flex-row sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} Deccan Cocoa, Pune. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenLegal?.('terms')}
+              className="underline decoration-[#D4AF37]/60 underline-offset-4 transition hover:text-[#D4AF37] cursor-pointer"
+            >
+              Terms &amp; Conditions
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal?.('privacy')}
+              className="underline decoration-[#D4AF37]/60 underline-offset-4 transition hover:text-[#D4AF37] cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+          </div>
         </div>
       </footer>
     </>

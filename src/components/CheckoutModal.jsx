@@ -19,6 +19,7 @@ export default function CheckoutModal({
   deliveryNote,
   user,
   onOpenAuth,
+  onOpenLegal,
   onSaveOrder,
   onTrackOrder,
   onOrderComplete,
@@ -303,6 +304,26 @@ export default function CheckoutModal({
                   </select>
                 </div>
               </div>
+
+              <p className="text-center text-[11px] text-[#5A3520]/80">
+                By placing this order, you agree to our{' '}
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal?.('terms')}
+                  className="font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
+                >
+                  Terms &amp; Conditions
+                </button>{' '}
+                and{' '}
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal?.('privacy')}
+                  className="font-semibold text-[#3B2012] underline decoration-[#D4AF37] cursor-pointer"
+                >
+                  Privacy Policy
+                </button>
+                .
+              </p>
 
               <button
                 type="submit"
